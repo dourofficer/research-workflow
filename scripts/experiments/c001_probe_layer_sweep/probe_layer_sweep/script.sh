@@ -3,10 +3,10 @@
 # config, SMOKE=1 rehearsal, GPU detection, data-parallel shards, resume, one
 # marker per stage, .done / .failed for whoever waits on it.
 #
-#   bash scripts/experiments/probe_layer_sweep/script.sh              # real run
-#   SMOKE=1 bash scripts/experiments/probe_layer_sweep/script.sh      # rehearsal
-#   GPUS="0 1" bash scripts/experiments/probe_layer_sweep/script.sh   # pin to assigned cards
-#   bash scripts/experiments/probe_layer_sweep/status.sh              # progress
+#   bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/script.sh              # real run
+#   SMOKE=1 bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/script.sh      # rehearsal
+#   GPUS="0 1" bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/script.sh   # pin to assigned cards
+#   bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/status.sh              # progress
 #
 # Rerunning after a crash is safe: finished stages are skipped via their marker,
 # and extract.py skips shards whose output file already exists.
@@ -18,12 +18,13 @@ cd "$(git rev-parse --show-toplevel)"
 
 # ---------------------------------------------------------------- parameters
 # Only the run's shape lives here. What is measured lives in config.yaml.
+CAMPAIGN=c001_probe_layer_sweep
 NAME=probe_layer_sweep
 SMOKE=${SMOKE:-0}
 PROCS_PER_GPU=2            # processes stacked per card
 MIN_FREE_MIB=8000          # use a card only with at least this much free memory
 N_JOBS=24                  # CPU workers; never exceed 32
-OUT=assets/experiments/$NAME
+OUT=assets/experiments/$CAMPAIGN/$NAME
 LIMIT=0                    # 0 = every example in the dataset setup
 
 # Smoke: same stages, same code path, a handful of items, in its own folder.
@@ -41,7 +42,7 @@ trap 'rc=$?; if [[ $rc -ne 0 ]]; then touch "$OUT/.failed"; fi' EXIT
 
 # -------------------------------------------------------------------- config
 # Expand the setup ids once; every stage reads the resolved file.
-uv run python -m src.utils.config resolve "scripts/experiments/$NAME/config.yaml" --out "$OUT"
+uv run python -m src.utils.config resolve "scripts/experiments/$CAMPAIGN/$NAME/config.yaml" --out "$OUT"
 CONFIG=$OUT/config.resolved.yaml
 
 # ---------------------------------------------------------------------- GPUs
@@ -80,7 +81,7 @@ else
         # extract.py writes $OUT/hidden/shard{i}.npz at the end and exits early
         # if it already exists. Its tqdm bar goes to the log.
         CUDA_VISIBLE_DEVICES="$gpu" \
-        uv run python "src/experiments/$NAME/extract.py" \
+        uv run python "src/experiments/$CAMPAIGN/$NAME/extract.py" \
           --config "$CONFIG" --limit "$LIMIT" \
           --shard "$shard" --num-shards "$NUM_SHARDS" \
           --out "$OUT/hidden" \
@@ -109,7 +110,7 @@ else
   export OMP_NUM_THREADS=1
   export MKL_NUM_THREADS=1
 
-  uv run python "src/experiments/$NAME/sweep.py" \
+  uv run python "src/experiments/$CAMPAIGN/$NAME/sweep.py" \
     --config "$CONFIG" \
     --hidden "$OUT/hidden" \
     --n-jobs "$N_JOBS" \

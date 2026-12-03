@@ -23,7 +23,7 @@ Then fill in the placeholders:
 - `[PROJECT NAME]` and the summary in `README.md`.
 - `name` and `description` in `pyproject.toml`.
 
-Leave everything else alone. The reference examples under `docs/campaigns/`, `docs/decisions/nodes/`, `setup/` and `probe_layer_sweep` are there to show the conventions; delete them once the project has real ones of its own.
+Leave everything else alone. The reference examples under `docs/campaigns/`, `docs/decisions/nodes/`, `setup/` and the `c001_probe_layer_sweep` experiment folders are there to show the conventions; delete them once the project has real ones of its own.
 
 ---
 
@@ -125,13 +125,13 @@ papers/                         # reference papers; read only when asked
 data/                           # data shared by all experiments (git-ignored)
 docs/STATE.md                   # live state, read first
 docs/ideas/                     # free-form ideas
-docs/campaigns/                 # dated campaign folders: README.md + worklogs/
+docs/campaigns/                 # YYYY-MM-DD-C0XX_slug/: README.md + worklogs/
 docs/decisions/                 # decision graph: nodes/, index.md, README.md
 setup/<kind>/<id>.yaml          # shared datasets, models, metrics
-src/experiments/<name>/         # experiment code, README.md, tests/
+src/experiments/<campaign>/<name>/      # experiment code, README.md, tests/
 src/utils/                      # shared helpers, incl. config.py (setup resolver)
 src/decision-tracker/           # graph build script
-scripts/experiments/<name>/     # script.sh + config.yaml
+scripts/experiments/<campaign>/<name>/  # script.sh + config.yaml
 scripts/decision-tracker/       # build.sh, watch.sh
-assets/experiments/<name>/      # outputs (heavy artifacts git-ignored)
+assets/experiments/<campaign>/<name>/   # outputs (heavy artifacts git-ignored)
 ```

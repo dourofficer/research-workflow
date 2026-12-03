@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Print the state of probe_layer_sweep, read from the output folder only. Safe
 # to run while script.sh is running.
-#   bash scripts/experiments/probe_layer_sweep/status.sh          # real run
-#   SMOKE=1 bash scripts/experiments/probe_layer_sweep/status.sh  # smoke run
+#   bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/status.sh          # real run
+#   SMOKE=1 bash scripts/experiments/c001_probe_layer_sweep/probe_layer_sweep/status.sh  # smoke run
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-OUT=assets/experiments/probe_layer_sweep
+OUT=assets/experiments/c001_probe_layer_sweep/probe_layer_sweep
 [[ "${SMOKE:-0}" == 1 ]] && OUT=$OUT/smoke
 
 if [[ ! -d "$OUT" ]]; then

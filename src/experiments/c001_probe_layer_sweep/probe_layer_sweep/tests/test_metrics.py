@@ -17,7 +17,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.experiments.probe_layer_sweep.metrics import auroc, mean_difference_direction
+from src.experiments.c001_probe_layer_sweep.probe_layer_sweep.metrics import auroc, mean_difference_direction
 
 
 @pytest.fixture

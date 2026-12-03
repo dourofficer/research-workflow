@@ -2,7 +2,9 @@
 
 > **Example of a campaign. Delete once the project has real ones.**
 
-**Opened:** 2026-01-15   **Node:** D001   **Launch:** ask   **Status:** closed 2026-01-16
+**Campaign:** C001   **Opened:** 2026-01-15   **Node:** D001   **Launch:** ask   **Status:** closed 2026-01-16
+
+**Experiments folder:** `c001_probe_layer_sweep` under `src/experiments/`, `scripts/experiments/` and `assets/experiments/`
 
 ## Question
 
@@ -14,7 +16,7 @@ Which layer every later probe experiment reads from. If a mid-depth layer wins, 
 
 ## Done condition
 
-An AUROC-by-layer table over all 32 layers, 5-fold grouped by source document, at `assets/experiments/probe_layer_sweep/layer_auroc.csv`.
+An AUROC-by-layer table over all 32 layers, 5-fold grouped by source document, at `assets/experiments/c001_probe_layer_sweep/probe_layer_sweep/layer_auroc.csv`.
 
 ## Kill bar
 
